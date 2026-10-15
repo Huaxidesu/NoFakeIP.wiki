@@ -11,7 +11,7 @@
 二进制名 `nofakeip`（Windows 上是 `nofakeip.exe`）。
 
 与图形界面**共用同一份数据库和配置** ——
-命令行跑完测试，打开界面就能看到结果，反之亦然。
+命令行执行测试后，打开界面即可查看结果，反之亦然。
 
 ---
 
@@ -88,7 +88,7 @@ nofakeip bench --file domains.txt [--out result.csv] [选项]
 
 输出：进度条 + 各节点平均延迟排名汇总表。
 
-### 3.3 `classify` —— 只看域名分类
+### 3.3 `classify` —— 查看域名分类
 
 ```bash
 nofakeip classify <域名>...
@@ -114,9 +114,9 @@ nofakeip detect <域名>... [--all]
 nofakeip report [--domain <域名>] [--out report.md] [--format md|json|csv] [--full]
 ```
 
-- 不给 `--domain` 时，基于**最近一次批量测速结果**生成汇总报告；
+- 未指定 `--domain` 时，基于**最近一次批量测速结果**生成汇总报告；
 - `--format md`（默认）输出 Markdown；`json` 输出稳定 JSON 契约；`csv` 输出测速明细表；
-- 不给 `--out` 时打印到标准输出。
+- 未指定 `--out` 时输出到标准输出。
 
 ### 3.6 `data` —— 规则数据更新
 
@@ -174,7 +174,7 @@ nofakeip doctor
 6. 系统时间是否正常（证书校验依赖时间准确）；
 7. 规则数据版本（内置 vs 已更新）。
 
-> 遇到任何「结果不对劲」的情况，**先跑这个**。
+> 遇到任何「结果异常」的情况，**先执行此命令**。
 
 ---
 
@@ -226,11 +226,11 @@ nofakeip scan google.com --json | jq '.reports[0].risk'
 
 | 平台 | 行为 |
 |---|---|
-| Windows | 自动把控制台切到 UTF-8 代码页，中文不乱码；若终端不支持 UTF-8，降级为纯 ASCII 输出 |
+| Windows | 自动将控制台切换到 UTF-8 代码页，中文显示正常；若终端不支持 UTF-8，降级为纯 ASCII 输出 |
 | Windows | `--out` 路径支持中文 |
 | Linux | 非 TTY 时**自动关闭 ANSI 颜色** |
 | 全部 | 管道 / `--quiet` 时**禁用进度条**，避免污染输出 |
-| 全部 | CSV 带 UTF-8 BOM，Excel 打开中文不乱码 |
+| 全部 | CSV 带 UTF-8 BOM，用 Excel 打开中文显示正常 |
 
 ---
 
@@ -257,7 +257,7 @@ nofakeip scan google.com --json | jq '.reports[0].risk'
 - `results` 顺序与输入域名顺序一致，`reports` 与之逐项对应；
 - **错误不写进 JSON**，用退出码 + 标准错误表示。
 
-这意味着你的脚本可以长期依赖这个结构，不会因为版本升级而崩。
+基于此结构编写的脚本可长期依赖该格式，不会因版本升级而失效。
 
 ---
 
@@ -298,7 +298,7 @@ nofakeip scan github.com --all --json \
   | jq -r '.recommendation.china | "\(.name)  \(.avg_ms)ms  评分 \(.score)"'
 ```
 
-### 批量体检一批域名，挑出高风险的
+### 批量检测一批域名，筛出高风险项
 
 ```bash
 echo "github.com
@@ -319,7 +319,7 @@ nofakeip scan github.com --json \
 
 ---
 
-## 十、和界面版的关系
+## 十、与图形界面版的关系
 
 | 项 | 界面版 | CLI |
 |---|---|---|
